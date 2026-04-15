@@ -1,14 +1,15 @@
 const express = require("express");
 const cors = require("cors");
-const dotenv = require("dotenv");
 const axios = require("axios");
-dotenv.config();
 
 const app = express();
 app.use(cors());
 app.use(express.json({ limit: "10mb" }));
 
 app.post("/extract-receipt", async (req, res) => {
+  const apiKey = process.env.ANTHROPIC_API_KEY;
+  console.log('API KEY status:', apiKey ? `löytyy, alkaa: ${apiKey.substring(0, 15)}` : 'PUUTTUU');
+
   try {
     const { imageBase64 } = req.body;
     if (!imageBase64) {
@@ -65,7 +66,7 @@ Jos yksittäisiä tuoterivejä ei näy kuitilla, palauta tuotteet-listaan yksi r
       },
       {
         headers: {
-          "x-api-key": process.env.ANTHROPIC_API_KEY,
+          "x-api-key": apiKey,
           "anthropic-version": "2023-06-01",
           "content-type": "application/json",
         },
